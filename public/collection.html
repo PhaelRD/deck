@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Coleção - Card Battler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/collection.css">
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+</head>
+
+<body>
+
+    <header class="collection-header">
+        <a href="index.html" class="back-button">← Voltar ao Menu</a>
+        <div class="currency-container">
+            <div class="currency-display dust">
+                <span>Poeira: <span id="playerDust">0</span></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="collection-container">
+        <h2>Todas as Cartas</h2>
+
+        <div class="collection-filters">
+            <div class="filter-group">
+                <label for="rarityFilter">Raridade:</label>
+                <select id="rarityFilter">
+                    <option value="all">Todas</option>
+                    <option value="comum">Comum</option>
+                    <option value="incomum">Incomum</option>
+                    <option value="raro">Raro</option>
+                    <option value="épico">Épico</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="collectionFilter">Coleção:</label>
+                <select id="collectionFilter">
+                    <option value="all">Todas</option>
+                    <option value="Base">Base</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="quantityFilter">Mostrar:</label>
+                <select id="quantityFilter">
+                    <option value="all">Todas</option>
+                    <option value="owned">Possuídas</option>
+                    <option value="unowned">Não Possuídas</option>
+                </select>
+            </div>
+        </div>
+        <div class="collection-grid" id="collectionGrid">
+            </div>
+    </main>
+
+    <div class="modal-backdrop" id="cardDetailModal" aria-hidden="true">
+        <div class="modal-content">
+            <button class="close-button" id="closeModalBtn">&times;</button>
+            <div class="modal-body">
+                <div class="modal-card-view" id="modalCardView"></div>
+                <div class="modal-card-details" id="modalCardDetails"></div>
+            </div>
+        </div>
+    </div>
+    
+    <template id="card-template">
+      <div class="card selectable">
+          <div class="rowtop">
+              <span class="name"></span>
+              <div class="cost"></div>
+          </div>
+          <div class="text">
+              <span class="tag"></span>
+              <div class="description"></div>
+          </div>
+          <div class="stats">
+              <div class="atk"></div>
+              <div class="hpstat"></div>
+          </div>
+      </div>
+    </template>
+
+    <script type="module" src="src/ui_components/collection.js"></script>
+
+</body>
+</html>

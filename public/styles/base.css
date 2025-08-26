@@ -1,0 +1,77 @@
+/* public/styles/base.css */
+
+/* =================================================================
+   CONFIGURAÇÃO GERAL E VARIÁVEIS
+   ================================================================= */
+:root {
+    --bg-dark: #1a1c2c;
+    --bg-medium: #24283b;
+    --panel: #2a2f44;
+    --border: #40456a;
+    --text: #c0c5f0;
+    --text-muted: #7982a9;
+    --accent-blue: #7aa2f7;
+    --accent-green: #9ece6a;
+    --accent-red: #f7768e;
+    --accent-yellow: #e0af68;
+    --accent-purple: #bb9af7;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --rarity-comum: #7982a9;
+    --rarity-incomum: #7aa2f7;
+    --rarity-raro: #bb9af7;
+    --rarity-épico: #e0af68;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    /* overflow: hidden; foi removido daqui */
+}
+
+/* =================================================================
+   ANIMAÇÕES E EFEITOS GLOBAIS
+   ================================================================= */
+@keyframes pulse-red {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.85; }
+}
+
+@keyframes glow-green {
+    0%, 100% { box-shadow: 0 0 15px 0px var(--accent-green); }
+    50% { box-shadow: 0 0 25px 8px var(--accent-green); }
+}
+
+@keyframes glow-red {
+    0%, 100% { box-shadow: 0 0 15px 0px var(--accent-red); }
+    50% { box-shadow: 0 0 25px 8px var(--accent-red); }
+}
+
+/* =================================================================
+   ESTILOS DE MODAL (GENÉRICO)
+   ================================================================= */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    width: auto;
+    max-width: 600px;
+}

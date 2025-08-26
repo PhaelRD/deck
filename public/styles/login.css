@@ -1,0 +1,142 @@
+:root {
+    --bg-dark: #1a1c2c;
+    --bg-medium: #24283b;
+    --panel: #2a2f44;
+    --border: #40456a;
+    --text: #c0c5f0;
+    --text-muted: #7982a9;
+    --accent-blue: #7aa2f7;
+    --accent-green: #9ece6a;
+    --accent-red: #f7768e;
+}
+
+body {
+    background: radial-gradient(circle, var(--bg-medium) 0%, var(--bg-dark) 80%);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.login-container {
+    background: var(--panel);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.title {
+    color: var(--accent-blue);
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Estilos do Botão Deslizante --- */
+.slider-container {
+    width: 100%;
+    margin: 0 auto 25px;
+    background: var(--bg-medium);
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    position: relative;
+    display: flex;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.toggle-button {
+    flex: 1;
+    padding: 10px 0;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+
+.toggle-button.active {
+    color: var(--bg-dark);
+}
+
+#sliderButton {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: var(--accent-blue);
+    border-radius: 50px;
+    z-index: 1;
+    transition: left 0.4s cubic-bezier(0.65, 0.05, 0.36, 1);
+}
+
+/* --- Estilos dos Formulários --- */
+#loginForm, #registerForm {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input {
+    background: var(--bg-medium);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+/* --- Estilos dos botões de ação --- */
+#loginForm button, #registerForm button, #saveUsernameButton {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: filter 0.2s;
+    margin-top: 10px;
+}
+
+#loginForm button:hover, #registerForm button:hover, #saveUsernameButton:hover {
+    filter: brightness(1.2);
+}
+
+#loginButton {
+    background: var(--accent-blue);
+    color: var(--bg-dark);
+}
+
+#registerButton {
+    background: var(--accent-green);
+    color: var(--bg-dark);
+}
+
+/* --- CORREÇÃO: Estilo para o botão Salvar da tela de username --- */
+#saveUsernameButton {
+    background: var(--accent-blue);
+    color: var(--bg-dark);
+}
+
+.error-message {
+    color: var(--accent-red);
+    margin-top: 10px;
+    min-height: 20px;
+    font-weight: 600;
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Montar Decks - Card Battler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/deck_builder.css">
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+</head>
+<body>
+    <div class="deck-builder-layout">
+        <div class="collection-panel">
+            <header class="panel-header">
+                <h3>Sua Coleção</h3>
+                <a href="index.html" class="back-button">← Voltar ao Menu</a>
+            </header>
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="manaFilter">Custo:</label>
+                    <select id="manaFilter">
+                        <option value="all">Todos</option>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7+">7+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="collectionFilter">Coleção:</label>
+                    <select id="collectionFilter">
+                        <option value="all">Todas</option>
+                        <option value="Base">Base</option>
+                    </select>
+                </div>
+            </div>
+            <div class="collection-grid-container" id="collectionGrid">
+                </div>
+        </div>
+
+        <div class="deck-panel">
+            <header class="panel-header deck-header">
+                <select id="deckSelector"></select>
+                <input type="text" id="deckNameInput" placeholder="Nome do Deck">
+                <div class="deck-counter" id="deckCardCount">0/30</div>
+            </header>
+            <div class="deck-list-container" id="deckList">
+                </div>
+        </div>
+    </div>
+
+    <template id="card-template">
+      <div class="card selectable">
+          <div class="rowtop">
+              <span class="name"></span>
+              <div class="cost"></div>
+          </div>
+          <div class="text">
+              <span class="tag"></span>
+              <div class="description"></div>
+          </div>
+          <div class="stats">
+              <div class="atk"></div>
+              <div class="hpstat"></div>
+          </div>
+      </div>
+    </template>
+
+    <script type="module" src="src/ui_components/deck_builder.js"></script>
+</body>
+</html>

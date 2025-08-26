@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Card Battler — Em Jogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+<body>
+
+  <div class="game-layout">
+    
+    <main class="board">
+      <section class="panel hand opponent" id="opponentHand"></section>
+
+      <section class="panel status" id="opponentStatus">
+        <div class="status-group left">
+            <div class="face-target droppable" id="opponentFace" data-side="opponent"></div>
+            <div class="stat"><span class="chip hp">❤ <span id="oppHP">30</span></span></div>
+        </div>
+        
+        <div class="status-group center">
+            <div class="who" id="opponentName">Oponente</div>
+        </div>
+
+        <div class="status-group right">
+            <div class="deck-pile" id="opponentDeckPile">
+                <div class="deck-count" id="opponentDeckCount">0</div>
+            </div>
+            <div class="stat"><span class="chip mana">✦ <span id="oppMana">0</span>/<span id="oppManaMax">0</span></span></div>
+        </div>
+      </section>
+
+      <section class="panel field droppable" id="opponentField" data-side="opponent"></section>
+
+      <div class="center-divider">
+        <button id="btnSurrender" class="game-button surrender-btn">Render-se</button>
+        <div id="turnTimer" class="turn-timer" style="display: none;">
+            <div id="turnTimerIndicator" class="turn-timer-indicator"></div>
+        </div>
+        <div class="turn-indicator" id="turnLabel">Vez do Jogador</div>
+        <button id="btnEndTurn" class="game-button">Finalizar Turno</button>
+      </div>
+      
+      <section class="panel field droppable" id="playerField" data-side="player"></section>
+      
+      <section class="panel status" id="playerStatus">
+        <div class="status-group left">
+            <div class="face-target droppable" id="playerFace" data-side="player"></div>
+            <div class="stat"><span class="chip hp">❤ <span id="plyHP">30</span></span></div>
+        </div>
+
+        <div class="status-group center">
+            <div class="who" id="playerName">Você</div>
+        </div>
+        
+        <div class="status-group right">
+            <div class="deck-pile" id="playerDeckPile">
+                <div class="deck-count" id="playerDeckCount">0</div>
+            </div>
+            <div class="stat"><span class="chip mana">✦ <span id="plyMana">0</span>/<span id="plyManaMax">0</span></span></div>
+        </div>
+      </section>
+      
+      <section class="panel hand" id="playerHand"></section>
+    </main>
+
+    </div>
+
+  <div class="modal-backdrop" id="endGameModal">
+      <div class="modal end-game-modal">
+          <h2 id="endGameTitle">Vitória!</h2>
+          <p id="endGameMessage">Você derrotou seu oponente.</p>
+          <a href="index.html" class="end-game-button">Voltar ao Menu</a>
+      </div>
+  </div>
+
+  <template id="card-template">
+    <div class="card selectable">
+        <div class="rowtop">
+            <span class="name"></span>
+            <div class="cost"></div>
+        </div>
+        <div class="text">
+            <span class="tag"></span>
+            <div class="description"></div>
+        </div>
+        <div class="stats">
+            <div class="atk"></div>
+            <div class="hpstat"></div>
+        </div>
+    </div>
+  </template>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

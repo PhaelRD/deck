@@ -1,0 +1,102 @@
+:root {
+    --bg-dark: #1a1c2c;
+    --bg-medium: #24283b;
+    --panel: #2a2f44;
+    --border: #40456a;
+    --text: #c0c5f0;
+    --text-muted: #7982a9;
+    --accent-blue: #7aa2f7;
+}
+
+body {
+    background: radial-gradient(circle, var(--bg-medium) 0%, var(--bg-dark) 80%);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+}
+
+.selection-container {
+    max-width: 900px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.selection-header {
+    margin-bottom: 40px;
+}
+
+.selection-header h1 {
+    font-size: 32px;
+    color: var(--accent-blue);
+    margin-bottom: 15px;
+}
+
+.back-button {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.deck-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.deck-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.deck-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-blue);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.deck-item h3 {
+    font-size: 20px;
+    color: var(--text);
+    margin: 0 0 10px;
+}
+
+.deck-item p {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.no-decks-message {
+    grid-column: 1 / -1; /* Ocupa todas as colunas */
+    background: var(--panel);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+/* Adicione estas classes ao final do seu arquivo deck_selection.css */
+
+.deck-item.invalid {
+    border-color: var(--accent-red);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.deck-item.invalid:hover {
+    transform: none; /* Remove o efeito de hover */
+    box-shadow: none;
+}
+
+.invalid-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 8px;
+    background-color: var(--accent-red);
+    color: var(--bg-dark);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}

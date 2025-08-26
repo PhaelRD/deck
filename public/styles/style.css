@@ -1,0 +1,7 @@
+/* public/styles/style.css */
+
+/* Importa os módulos de estilo pela ordem de especificidade. */
+@import url('base.css');
+@import url('components.css');
+@import url('game.css');
+/* NOVO: Importa o arquivo de animações */

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missões Diárias - Card Battler</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/menu.css">
+    <link rel="stylesheet" href="styles/quests.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+<body>
+    <div class="main-menu-container">
+        <h1 class="main-menu-title">Missões Diárias</h1>
+        <div id="quest-list" class="quest-list">
+            </div>
+        <a href="index.html" class="main-menu-button" style="margin-top: 30px;">Voltar</a>
+    </div>
+    <script type="module" src="src/ui_components/quests.js"></script>
+</body>
+</html>

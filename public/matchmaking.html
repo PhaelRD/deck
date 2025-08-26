@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procurando Partida - Card Battler</title>
+    <link rel="stylesheet" href="styles/menu.css">
+    <link rel="stylesheet" href="styles/matchmaking.css">
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+</head>
+<body>
+    <div class="main-menu-container">
+        <h1 class="main-menu-title">Procurando Oponente...</h1>
+        <div class="spinner"></div>
+        <p id="statusMessage" class="status-message">Aguarde, estamos conectando você a outro jogador.</p>
+        
+        <p id="queueCountMessage" class="status-message" style="margin-top: 10px;"></p>
+
+        <div class="main-menu-button-group" style="margin-top: 30px;">
+            <button id="cancelButton" class="main-menu-button logout">Cancelar</button>
+        </div>
+    </div>
+    
+    <script type="module" src="src/ui_components/matchmaking.js"></script>
+</body>
+</html>
